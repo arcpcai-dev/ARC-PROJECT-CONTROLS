@@ -1,8 +1,13 @@
 // ARC's booking link. Paste it between the quotes and every "Book a free call" button opens it.
 const BOOKING_URL = 'https://calendly.com/arcpcai/30min';
 
+// The dashboard's sign-in page. This address changes when the dashboard restarts: paste the new one here.
+const SIGNIN_URL = 'https://windsor-pumps-caribbean-bears.trycloudflare.com/signin';
+
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+$$('[data-signin]').forEach(a => { a.href = SIGNIN_URL; });
 
 if (BOOKING_URL) $$('[data-book]').forEach(a => { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; });
 else document.getElementById('book').addEventListener('click', e => {
