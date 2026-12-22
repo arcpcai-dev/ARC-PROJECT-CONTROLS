@@ -59,7 +59,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .scene-box::after{content:"";position:absolute;inset:0;background:
   linear-gradient(0deg,rgba(8,17,29,.96) 0%,rgba(8,17,29,.62) 30%,transparent 62%),
   linear-gradient(90deg,rgba(8,17,29,.72) 0%,rgba(8,17,29,.36) 34%,transparent 58%)}
-.tag{position:absolute;z-index:1;left:66.5%;top:33%}
+.tag{position:absolute;z-index:1;left:66.5%;top:max(33%,calc((var(--bh) - 100cqh)/2 + var(--clear,262px)))} /* never under the top bar */
 .pin{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 4px rgba(198,161,91,.28)}
 .lead-line{position:absolute;right:5px;top:0;width:48px;height:1px;background:var(--gold2)}
 .board{position:absolute;right:53px;top:0;transform:translateY(-62%);width:316px;padding:16px 18px 14px;border-radius:16px;--nm:86px}
@@ -80,7 +80,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .gantt-ax b{font-weight:500;color:var(--gold2)}
 .gantt-ax em{position:absolute;left:calc(var(--nm) + (100% - var(--nm))*var(--p));transform:translateX(-72%);font-style:normal;color:var(--text)}
 .hero-text{position:relative;padding-bottom:clamp(40px,7vh,72px)}
-h1{font-size:clamp(2.6rem,5.7vw,5.4rem);line-height:.99;letter-spacing:-.05em;max-width:13.5ch}
+h1{font-size:clamp(2.6rem,min(5.7vw,9.4svh),5.4rem);line-height:.99;letter-spacing:-.05em;max-width:13.5ch}
 .hero-text p{max-width:54ch;margin-top:22px;color:rgba(242,238,229,.88);font-size:1.125rem}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .play{position:absolute;z-index:2;right:var(--gut);bottom:clamp(40px,7vh,72px);width:48px;height:48px;display:grid;place-items:center;border-radius:50%;padding:0;cursor:pointer;transition:border-color .2s,transform .2s}
@@ -223,7 +223,10 @@ html:not(.js) .qs{display:block}html:not(.js) .qs-list,html:not(.js) .frame-bar{
 @keyframes board{from{opacity:0;transform:translate(16px,-62%)}}
 @keyframes line{from{clip-path:inset(0 0 0 100%)}}
 
-@media (max-width:1180px),(max-height:740px){.tag{display:none}}
+/* shorter screens: a smaller board, so it stays clear of the headline and the top bar */
+@media (max-height:900px){.tag{--clear:236px}.board{width:298px;padding:12px 14px 10px;--nm:84px}.board-h{margin-bottom:6px}.board-k{gap:18px}.board-k span{font-size:.74rem}
+  .board-k b{font-size:1.6rem}.board-k small{font-size:.74rem}.gantt{margin-top:9px;padding-top:7px}.gantt-time{top:7px;bottom:20px}.gantt-r{height:20px;font-size:.74rem}.gantt-r div{height:8px}.gantt-ax{margin-top:3px;font-size:.68rem}}
+@media (max-width:1180px),(max-height:740px),(max-width:1380px) and (max-height:790px){.tag{display:none}}
 @media (max-width:1180px){.qs-copy{gap:24px}.qs{gap:0 40px}.bar nav a:not(.btn){padding:0 10px}}
 @media (max-width:960px){
   .bar{padding-right:8px}
