@@ -1,8 +1,8 @@
 // ARC's booking link. Paste it between the quotes and every "Book a free call" button opens it.
 const BOOKING_URL = 'https://calendly.com/arcpcai/30min';
 
-// The dashboard's sign-in page. This address changes when the dashboard restarts: paste the new one here, then upload this file to GitHub.
-const SIGNIN_URL = 'https://windsor-pumps-caribbean-bears.trycloudflare.com/signin';
+// The dashboard's permanent sign-in page (middleware.js passes it through to the dashboard).
+const SIGNIN_URL = 'https://www.arcprojectcontrols.com/signin';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
