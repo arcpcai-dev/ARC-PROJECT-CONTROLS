@@ -19,7 +19,7 @@ else document.getElementById('book').addEventListener('click', e => {
   const hero = document.querySelector('.hero'), v = hero.querySelector('video'), btn = hero.querySelector('[data-play]');
   const set = t => {
     const p = .56 + .08 * t;
-    hero.style.setProperty('--p', p.toFixed(4));
+    hero.style.setProperty('--p', p.toFixed(4)); hero.style.setProperty('--t', t.toFixed(4));
     hero.querySelector('[data-w]').textContent = Math.round(p * 100);
     hero.querySelector('[data-c]').textContent = Math.round((p - .03) * 100);
   };
