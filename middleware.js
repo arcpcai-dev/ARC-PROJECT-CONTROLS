@@ -1,7 +1,7 @@
 // Runs on Vercel. Shows the dashboard at www.arcprojectcontrols.com/signin and the pages behind it.
 // The dashboard writes its current address to NOW every minute (5 Schedule Dashboard/source/cloud.py).
 const NOW = 'https://khogsserryganfopedix.supabase.co/storage/v1/object/public/arc-address/now.json';
-const TUNNEL = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/$/;
+const TUNNEL = /^https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com\/$/;
 const STALE = 5 * 60; // seconds without a word from the dashboard before visitors see the offline page
 
 export const config = {
