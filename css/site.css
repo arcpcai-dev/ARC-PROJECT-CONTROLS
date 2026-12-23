@@ -50,7 +50,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .menu-btn{display:none}
 
 /* hero */
-.hero{position:relative;height:100svh;min-height:680px;overflow:hidden;display:flex;align-items:flex-end;--p:.64}
+.hero{position:relative;height:100svh;min-height:680px;overflow:hidden;display:flex;align-items:flex-end;--p:.64;--t:1}
 .scene{position:absolute;inset:0;container-type:size}
 /* the clip's own frame, sized like object-fit:cover, so the board stays on the tower at every width */
 .scene-box{--bw:max(100cqw,177.78cqh);--bh:max(100cqh,56.25cqw);position:absolute;width:var(--bw);height:var(--bh);
@@ -59,6 +59,8 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .scene-box::after{content:"";position:absolute;inset:0;background:
   linear-gradient(0deg,rgba(8,17,29,.96) 0%,rgba(8,17,29,.62) 30%,transparent 62%),
   linear-gradient(90deg,rgba(8,17,29,.72) 0%,rgba(8,17,29,.36) 34%,transparent 58%)}
+/* ARC's sign on top of the tower; it lights up as the sun goes down (--t, 0 to 1, is the clock of the clip) */
+.sign{position:absolute;z-index:1;left:69.4%;top:20.4%;width:10.4%;height:auto;opacity:calc(clamp(0,(var(--t) - .62)*5,1)*.92);filter:brightness(1.15) drop-shadow(0 0 5px rgba(255,196,120,.55))}
 .tag{position:absolute;z-index:1;left:66.5%;top:max(33%,calc((var(--bh) - 100cqh)/2 + var(--clear,262px)))} /* never under the top bar */
 .pin{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 4px rgba(198,161,91,.28)}
 .lead-line{position:absolute;right:5px;top:0;width:48px;height:1px;background:var(--gold2)}
