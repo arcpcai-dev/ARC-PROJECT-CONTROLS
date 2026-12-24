@@ -74,8 +74,14 @@ $$('[data-weeks]').forEach(c => {
 });
 document.getElementById('cells').innerHTML = Array.from({ length: 20 }, (_, i) => {
   const x = i % 5, y = Math.floor(i / 5), level = x + 3 - y;
-  return `<rect x="${78 + x * 94}" y="${y * 60}" width="90" height="56" rx="5" class="${level > 5 ? 'h' : level > 3 ? 'm' : ''}"/>`;
+  return `<rect x="${78 + x * 94}" y="${y * 60}" width="90" height="56" class="${level > 5 ? 'h' : level > 3 ? 'm' : ''}"/>`;
 }).join('');
+
+// The bar turns solid once the page leaves the hero.
+(() => {
+  const set = () => document.documentElement.classList.toggle('is-down', scrollY > 24);
+  addEventListener('scroll', set, { passive: true }); set();
+})();
 
 // Menu on small screens.
 (() => {
