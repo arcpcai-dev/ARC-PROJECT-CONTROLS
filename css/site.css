@@ -287,3 +287,19 @@ html:not(.js) .ask-list{display:none}html:not(.js) .aria-answers{display:block}h
 @media (min-width:701px) and (max-width:960px){.qr{grid-template-columns:minmax(0,4fr) minmax(0,2.9fr) minmax(0,5.5fr);gap:0 24px}}
 @media (max-width:360px){.hero-text h1{font-size:2.1rem}.hero-text p{font-size:1rem}.frame-bar button{padding:0 4px;font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ---- Bars and charts, the same as the dashboard's (source/look.py): slim metal marks that deepen towards the value and
+   stop at a bright edge exactly on it. */
+.viz-cost i,.viz-cost .hot i,.viz-cost .hot .over,.viz-slip i+i{border-radius:0}
+.viz-cost i{height:10px;background:linear-gradient(#DCE4EC,#DCE4EC) 100% 0/2px 100% no-repeat,linear-gradient(90deg,rgba(169,186,206,.16),rgba(169,186,206,.72))}
+.viz-cost .hot i{background:linear-gradient(90deg,#5E4B2B,#D3B06C)}
+.viz-cost .hot .over{background:linear-gradient(#FFE3DD,#FFE3DD) 100% 0/2px 100% no-repeat,linear-gradient(90deg,#D98576,#E8897B)}
+.viz-slip i:first-of-type{top:1px;height:1px;background:rgba(242,238,229,.6);box-shadow:none}.viz-slip i+i{top:11px;height:9px;background:linear-gradient(#FBEFCF,#FBEFCF) 100% 0/2px 100% no-repeat,linear-gradient(90deg,#5E4B2B,#D3B06C)}
+.viz-slip i.late{background:linear-gradient(#FFE3DD,#FFE3DD) 100% 0/2px 100% no-repeat,linear-gradient(90deg,#8A6E3D,#D3B06C 14%,#C97566 14%,#E8897B)}
+.viz-log i{height:8px;border-radius:0;box-shadow:none;background:linear-gradient(90deg,#8A6E3D,#D3B06C) no-repeat 0 0/calc(clamp(0,var(--n) - var(--i) + 1,1)*100%) 100%,linear-gradient(rgba(242,238,229,.2),rgba(242,238,229,.2)) 0 50%/100% 1px no-repeat}
+.viz-log .late i{background:linear-gradient(90deg,#B4604F,#E8897B) no-repeat 0 0/calc(clamp(0,var(--n) - var(--i) + 1,1)*100%) 100%,linear-gradient(rgba(232,137,123,.45),rgba(232,137,123,.45)) 0 50%/100% 1px no-repeat}
+.viz-risk text{paint-order:stroke;stroke:rgba(7,19,33,.82);stroke-width:5px;stroke-linejoin:round;fill:#F2EEE5}
+.gantt-r i{top:2px;bottom:2px;border-radius:0;box-shadow:none;background:linear-gradient(rgba(242,238,229,.26),rgba(242,238,229,.26)) 0 50%/100% 1px no-repeat}
+.gantt-r i+i{background:linear-gradient(#FBEFCF,#FBEFCF) 100% 0/2px 100% no-repeat,linear-gradient(90deg,#5E4B2B,#D3B06C);width:calc(clamp(0,var(--p)*10 - var(--s),var(--d))*10%);opacity:clamp(0,(var(--p)*10 - var(--s))*50,1);clip-path:none}
+.qr div.wk i{height:10px;border-radius:0}.qr div.wk i.on{background:linear-gradient(180deg,#D3B06C,#A9853F)}
+.viz-risk rect{fill:#12243A}.viz-risk rect.m{fill:#4B3F29}.viz-risk rect.h{fill:#81463C}
