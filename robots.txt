@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /projects
+Disallow: /accounts
+Disallow: /learning
+Disallow: /p/
+Disallow: /api/
+
+Sitemap: https://www.arcprojectcontrols.com/sitemap.xml

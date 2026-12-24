@@ -24,10 +24,10 @@ async function address() {
 
 const OFFLINE = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Dashboard offline | ARC</title><link rel="icon" href="/assets/icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&family=Montserrat:wght@400;600&display=swap">
-<style>body{margin:0;min-height:100svh;display:grid;align-content:center;justify-items:start;gap:20px;padding:32px max(32px,calc(50vw - 320px));box-sizing:border-box;background:#071321;color:#F2EEE5;font:400 1.0625rem/1.6 Montserrat,sans-serif}
-img{height:44px;margin-bottom:12px}h1{margin:0;text-wrap:balance;font:700 clamp(1.9rem,5vw,2.75rem)/1.1 Manrope,sans-serif;letter-spacing:-.03em}p{margin:0;max-width:46ch}
-a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:#C6A15B;color:#071321;font-weight:600;text-decoration:none}a:focus-visible{outline:2px solid #F2EEE5;outline-offset:3px}</style></head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=Montserrat:wght@400;600&display=swap">
+<style>body{margin:0;min-height:100svh;display:grid;align-content:center;justify-items:start;gap:22px;padding:32px max(24px,calc(50vw - 340px));box-sizing:border-box;background:#071321;color:#F2EEE5;font:400 1.0625rem/1.6 Montserrat,sans-serif}
+img{height:48px;margin-bottom:16px}h1{margin:0;text-wrap:balance;font:400 clamp(2.2rem,6vw,3.6rem)/1.08 "Playfair Display",Georgia,serif;letter-spacing:-.02em}p{margin:0;max-width:46ch;color:rgba(242,238,229,.76)}
+a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;margin-top:10px;border-radius:3px;background:#C6A15B;color:#071321;font-weight:600;text-decoration:none}a:hover{background:#E3C98F}a:focus-visible{outline:2px solid #F2EEE5;outline-offset:3px}</style></head>
 <body><img src="/assets/arc-mark.png" alt="ARC Project Controls"><h1>The dashboard is offline right now</h1><p>Please try again in a few minutes. Your projects and sign-in are safe.</p><a href="/">Back to the website</a></body></html>`;
 
 export default async function middleware(request) {
