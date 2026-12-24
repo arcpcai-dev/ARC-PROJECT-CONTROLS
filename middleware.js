@@ -5,7 +5,7 @@ const TUNNEL = /^https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com\/$/;
 const STALE = 5 * 60; // seconds without a word from the dashboard before visitors see the offline page
 
 export const config = {
-  matcher: ['/signin', '/signout', '/password', '/projects', '/accounts', '/new', '/files/:path*', '/p/:path*', '/api/:path*', '/site/:path*'],
+  matcher: ['/signin', '/signout', '/password', '/projects', '/accounts', '/learning', '/new', '/files/:path*', '/p/:path*', '/api/:path*', '/site/:path*'],
 };
 
 let last = { url: '', at: 0, read: 0 };
