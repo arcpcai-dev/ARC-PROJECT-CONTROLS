@@ -1,0 +1,67 @@
+/* The project section. The building is js/building.js; js/motion.js ties it to the scroll. */
+.tw{position:relative;height:540svh}
+.tw-stage{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(90% 80% at 68% 60%,#10263F 0%,#0A1929 42%,var(--ink) 78%)}
+.tw-c,.tw-still,.tw-shade{position:absolute;inset:0;width:100%;height:100%}
+.tw-c{opacity:0;transition:opacity 1.1s var(--ease)}.tw-still{object-fit:cover;object-position:62% 50%}
+.is-3d .tw-c{opacity:1}.is-3d .tw-still{display:none}
+.tw-shade{pointer-events:none;background:linear-gradient(90deg,rgba(7,19,33,.9) 0%,rgba(7,19,33,.62) 30%,transparent 52%),linear-gradient(0deg,var(--ink) 0%,transparent 16%)}
+.tw-copy{position:relative;height:100%}
+.tw-s{position:absolute;left:0;bottom:clamp(76px,13vh,128px);width:min(100%,600px);opacity:0;visibility:hidden;transform:translateY(34px);transition:opacity .5s var(--ease),transform .8s var(--ease),visibility 0s .5s}
+.tw-s.is-on{opacity:1;visibility:visible;transform:none;transition-delay:.12s,.12s,0s}
+.tw-s.is-past{transform:translateY(-34px)}
+.tw-s h2{font-size:clamp(2.5rem,min(5.2vw,8.6svh),5rem);max-width:11ch}
+.tw-s p{max-width:44ch;margin-top:22px;color:rgba(242,238,229,.86);font-size:1.125rem}
+.late{font-weight:600;color:var(--bad)}
+.tw-s .tw-n{font:400 clamp(3.2rem,min(7.4vw,12svh),7rem)/1 var(--head);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.03em;color:var(--bad)}
+.tw-s .tw-n+p{margin-top:14px}
+.tw-s dl{margin:28px 0 0;max-width:420px;border-top:1px solid var(--line2)}
+.tw-s dl div{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line2)}
+.tw-s dt{color:var(--muted)}.tw-s dd{margin:0;font:400 1.7rem/1.2 var(--head);font-variant-numeric:lining-nums}
+.tw-tags{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s}
+.tw-tags.is-on{opacity:1}
+.tw-tags li{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:10px;padding-left:52px;white-space:nowrap;font-size:.95rem;color:rgba(242,238,229,.86);text-shadow:0 0 10px var(--ink),0 0 4px var(--ink);will-change:transform}
+.tw-tags li::before{content:"";position:absolute;left:0;top:50%;width:42px;height:1px;background:var(--gold2)}
+.tw-tags li::after{content:"";position:absolute;left:-3px;top:calc(50% - 3px);width:7px;height:7px;border-radius:50%;background:var(--gold2)}
+.tw-tags b{font:400 1.5rem/1 var(--head);font-variant-numeric:lining-nums;color:var(--ivory)}
+.tw-note{position:absolute;right:var(--gut);bottom:30px;font-size:.88rem;color:rgba(242,238,229,.72)}
+.tw-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(242,238,229,.08)}
+.tw-bar i{display:block;height:100%;background:var(--gold);transform:scaleX(var(--p,0));transform-origin:left}
+
+/* the ARC logo beside ARIA. The arc is drawn and the towers rise once, when the section comes into view. */
+.aria-m{width:138px;height:auto;margin-bottom:26px}
+.al-a{fill:#CFA764}.al-l,.al-t{fill:var(--ivory)}
+@media (prefers-reduced-motion:no-preference){
+  .is-seen .al-a{animation:al-a 1.1s var(--ease) backwards}
+  .is-seen .al-t{animation:al-t .9s var(--ease) backwards .25s}.is-seen .al-t:nth-of-type(6){animation-delay:.33s}.is-seen .al-t:nth-of-type(7){animation-delay:.41s}
+  @keyframes al-a{from{clip-path:inset(0 100% 0 0)}}
+  @keyframes al-t{from{clip-path:inset(100% 0 0 0)}}
+}
+
+@media (max-width:860px){
+  .tw{height:500svh}
+  .tw-shade{background:linear-gradient(0deg,var(--ink) 30%,rgba(7,19,33,.86) 46%,transparent 62%)}
+  .tw-s{bottom:58px;right:0;width:auto}
+  .tw-s h2{font-size:clamp(2.2rem,10vw,3.2rem)}.tw-s p{margin-top:14px;font-size:1.0625rem}
+  .tw-note{left:var(--gut);right:auto;bottom:20px}
+  .tw-tags li{font-size:.8rem;gap:6px;padding:3px 7px;background:rgba(7,19,33,.78);border-radius:2px}.tw-tags li::before,.tw-tags li::after{display:none}.tw-tags b{font-size:1.05rem}
+  .aria-m{width:112px;margin-bottom:20px;order:-1}
+}
+/* reduced motion, or no 3D: the picture, then the four points as a plain list */
+.tw.is-flat{height:auto}
+.is-flat .tw-stage{position:relative;height:auto;min-height:0;overflow:visible}
+.is-flat .tw-still{height:100svh;min-height:620px;bottom:auto}.is-flat .tw-shade{height:100svh;min-height:620px;bottom:auto}
+.is-flat .tw-copy{display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;padding-bottom:72px}
+.is-flat .tw-s{position:static;opacity:1;visibility:visible;transform:none;width:auto}
+.is-flat .tw-s:first-child{grid-column:1/-1;min-height:max(100svh,620px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:88px;max-width:600px}
+.is-flat .tw-s:not(:first-child) h2{font-size:1.7rem}.is-flat .tw-s:not(:first-child) p{font-size:1rem}.is-flat .tw-s .tw-n{font-size:2.2rem!important}
+.is-flat .tw-tags,.is-flat .tw-bar{display:none}.is-flat .tw-s:not(:first-child) .acts{display:none}.is-flat .tw-s dd{font-size:1.2rem}
+@media (max-width:860px){.is-flat .tw-copy{grid-template-columns:1fr;gap:40px}.is-flat .tw-s:first-child{padding-bottom:64px}}
+@media (min-width:861px) and (max-width:1239px){.tw-s p{max-width:30ch}}
+@media (max-width:860px) and (max-height:700px){
+  .tw-stage{min-height:0}.tw-shade{background:linear-gradient(0deg,var(--ink) 44%,rgba(7,19,33,.8) 58%,transparent 76%)}
+}
+@media (max-width:360px){.tw-note{font-size:.76rem;bottom:14px}}
+@media (max-height:479px){.is-flat .tw-still,.is-flat .tw-shade{height:480px;min-height:0}.is-flat .tw-shade{background:rgba(7,19,33,.74)}.is-flat .tw-s:first-child{min-height:0;padding:96px 0 48px}}
+@media (min-width:861px) and (max-width:1239px){.tw-tags li{padding-left:74px}.tw-tags li::before{width:64px}}
+@media (min-width:861px){.tw-tags li{padding-block:2px;padding-right:8px;background:radial-gradient(closest-side at 62% 50%,rgba(7,19,33,.8),transparent)}.tw-tags li::before{z-index:1}}
+@media (min-width:861px) and (max-width:1239px){.tw-s dl{max-width:300px}}
